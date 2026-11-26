@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg:#0d1016; --surface:#151923; --surface2:#1e2432; --border:#2b3346;
-      --text:#eef2f7; --muted:#9aa5b6; --accent:#a78bfa; --accent2:#38bdf8;
+      --bg:#120e0a; --surface:#1b1510; --surface2:#261e16; --border:#3b2f23;
+      --text:#f5efe6; --muted:#b6a897; --accent:#f2b84b; --accent2:#d9822b; --on-accent:#1a1106;
       --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
     }
     [data-theme="light"] {
-      --bg:#f7f4ee; --surface:#ffffff; --surface2:#eeeae0; --border:#dbd4c6;
-      --text:#181a1f; --muted:#5c6472; --accent:#6d28d9; --accent2:#0284c7;
-      --ok:#059669; --warn:#d97706; --bad:#dc2626;
+      --bg:#faf4e6; --surface:#fffdf8; --surface2:#f2e9d8; --border:#dfd2bc;
+      --text:#1c1610; --muted:#5e5042; --accent:#b8470a; --accent2:#92400e; --on-accent:#fffdf8;
+      --ok:#059669; --warn:#b45309; --bad:#dc2626;
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.65}
@@ -28,7 +28,8 @@
     .badge{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--accent)}
     .controls{display:flex;gap:8px;flex-wrap:wrap}
     button,.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:10px;font-family:inherit;font-size:.88rem;text-decoration:none}
-    .btn-primary{background:var(--accent);color:#fff;border-color:transparent;font-weight:700}
+    button:hover,.btn:hover{border-color:var(--accent)}
+    .btn-primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
     .hero,.lab{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:20px}
     h1{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.2}
     .lead{color:var(--muted);margin:0 0 16px;max-width:72ch}
