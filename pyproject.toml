@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tokenxray"
+version = "1.0.0"
+description = "Context-window profiler, waste analyzer, and context-rot detector for AI coding agent transcripts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mohammadreza Zare (mrzroot)" }]
+requires-python = ">=3.9"
+keywords = ["ai", "agents", "context-window", "context-rot", "claude-code", "codex", "gemini-cli", "cursor", "tokens", "profiler"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://mrzroot.github.io/tokenxray/"
+Repository = "https://github.com/mrzroot/tokenxray"
+
+[project.scripts]
+tokenxray = "tokenxray.cli:main"
+
+[tool.setuptools]
+packages = ["tokenxray"]
