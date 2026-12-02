@@ -43,7 +43,7 @@
     footer{margin-top:36px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     footer a{color:var(--accent)}
   </style>
-<link rel="stylesheet" href="/assets/studio-mark.css"><link rel="stylesheet" href="/assets/portfolio/embed.css"><script defer src="/assets/portfolio/exhibit.js"></script><script defer src="motion.js"></script></head>
+<link rel="stylesheet" href="/assets/studio-mark.css"><script defer src="motion.js"></script></head>
 <body>
   <div class="wrap">
     <header>
@@ -196,31 +196,6 @@ tokenxray compact-rules session.jsonl --json</code></pre>
     profile();
   </script>
 
-<div class="atlas-embedded" data-motif="meter" style="--exhibit-hue:231"><section class="exhibit-studio" id="portfolio-example" data-project="tokenxray" data-motif="meter" data-state="0" aria-labelledby="portfolio-example-title">
-    <div class="exhibit-studio-head"><div><p class="exhibit-kicker"><span class="pf-en" lang="en">Illustrative sample</span><span class="pf-fa" lang="fa">دادهٔ نمونه</span></p><h2 id="portfolio-example-title"><span class="pf-en" lang="en">Change the measured scenario</span><span class="pf-fa" lang="fa">سناریوی اندازه‌گیری را تغییر بده</span></h2></div>
-       <a href="/projects/guide/tokenxray/"><span class="pf-en" lang="en">Interactive introduction</span><span class="pf-fa" lang="fa">معرفی تعاملی</span> <i class="exhibit-arrow" aria-hidden="true"></i></a></div>
-    <div class="exhibit-lab">
-      <div class="stage-picture" aria-hidden="true">
-        <div class="stage-sign"><i></i><i></i><i></i><strong dir="ltr">tokenxray</strong></div>
 
-        <div class="stage-track" dir="ltr"></div>
-        <div class="stage-evidence" dir="ltr"><span dir="auto">24% prompts</span><span dir="auto">63% tool output</span></div>
-      </div>
-      <div class="stage-work">
-        <p><span class="pf-en" lang="en">A sample 100K context contains 24K of prompts and 63K of repeated tool output. Where can you recover space?</span><span class="pf-fa" lang="fa">در زمینهٔ نمونهٔ ۱۰۰ هزارتوکنی، ۲۴ هزار توکن پرامپت و ۶۳ هزار توکن خروجی تکراری ابزار داری. از کجا فضا آزاد می‌کنی؟</span></p>
-        <div class="stage-actions" role="group" aria-label="Example controls / کنترل‌های نمونه">
-          <button type="button" data-stage="1" aria-pressed="false"><span class="pf-en" lang="en">Summarize the repeated tool output</span><span class="pf-fa" lang="fa">خروجی تکراری ابزار را خلاصه کن</span><i class="exhibit-arrow" aria-hidden="true"></i></button><button type="button" data-stage="2" aria-pressed="false"><span class="pf-en" lang="en">Trim only the latest question</span><span class="pf-fa" lang="fa">فقط سؤال آخر را کوتاه کن</span><i class="exhibit-arrow" aria-hidden="true"></i></button>
-        </div>
-        <output class="stage-result" aria-live="polite"><span class="pf-en" lang="en">Try a response to see its effect.</span><span class="pf-fa" lang="fa">یک کار را انتخاب کن و اثرش را ببین.</span></output>
-        <div class="stage-foot">
-          <button type="button" data-stage="0" aria-pressed="true"><span class="pf-en" lang="en">Reset example</span><span class="pf-fa" lang="fa">بازنشانی نمونه</span></button>
-          <input type="range" min="0" max="2" value="0" step="1" aria-label="Example position / مرحلهٔ نمونه">
-        </div>
-      </div>
-    </div>
-   </section>
-    <p class="exhibit-takeaway"><span class="pf-en" lang="en">Compare each source of context separately. Repeated tool output may be a larger contributor than the prompt.</span><span class="pf-fa" lang="fa">سهم هر منبع زمینه را جداگانه مقایسه کن. ممکن است خروجی تکراری ابزار بیشتر از خود پرامپت توکن مصرف کند.</span></p>
-    <script type="application/json" data-embed-project>{"entries":[{"id":"tokenxray","group":"agents","motif":"meter","color":"#acccff","title":["Find what fills the context","عامل پر شدن زمینه را پیدا کن"],"brief":["A sample 100K context contains 24K of prompts and 63K of repeated tool output. Where can you recover space?","در زمینهٔ نمونهٔ ۱۰۰ هزارتوکنی، ۲۴ هزار توکن پرامپت و ۶۳ هزار توکن خروجی تکراری ابزار داری. از کجا فضا آزاد می‌کنی؟"],"actions":[["Summarize the repeated tool output","خروجی تکراری ابزار را خلاصه کن"],["Trim only the latest question","فقط سؤال آخر را کوتاه کن"]],"outcomes":[["Holding the useful tool results in a short summary reduces repeated content.","خلاصهٔ کوتاه نتایج مهم، محتوای تکراری را کم می‌کند."],["The small question changes, while the largest source of context remains.","سؤال کوتاه‌تر می‌شود و بیشترین مصرف‌کنندهٔ زمینه باقی می‌ماند."]],"evidence":[["24% prompts","63% tool output"],["24% prompts","18% tool summary"],["23% prompts","63% tool output"]],"name":"tokenxray","kicker":["Context-window profiler","پروفایلر پنجره کانتکست"],"intro":["Profile Claude Code, Codex, and Gemini CLI transcripts offline to spot duplicate file reads, retry loops, bloated outputs, and context rot.","فایل‌های لاگ Claude Code، Codex و Gemini CLI را آفلاین تحلیل کنید؛ خواندن تکراری فایل‌ها، حلقه‌های خطا و نقطه شروع Context Rot را پیدا کنید."],"hint":["Run `tokenxray analyze session.jsonl --window 200000 --html report.html` and `tokenxray compact-rules session.jsonl`.","دستور `tokenxray analyze session.jsonl --window 200000 --html report.html` و `tokenxray compact-rules` را اجرا کنید."],"site":"/showcase/tokenxray/","source":"https://github.com/mrzroot/tokenxray","layout":"dashboard","hue":231,"image":"/assets/thumbs/showcase-tokenxray.webp"}],"labels":{"map":["Project Atlas","اطلس پروژه‌ها"],"mapIntro":["Four ways to explore the projects. Choose a project to see what it does and open its interactive introduction.","چهار مسیر برای گشتن میان پروژه‌ها. یکی را انتخاب کن تا ببینی چه کار می‌کند و معرفی تعاملی‌اش را باز کنی."],"agents":["AI tooling","ابزارهای هوش مصنوعی"],"language":["Language and data","زبان و داده"],"systems":["Systems","سامانه‌ها"],"showcase":["Design and demos","طراحی و دمو"],"projects":["All projects","همهٔ پروژه‌ها"],"open":["Interactive introduction","معرفی تعاملی"],"test":["Try the example","نمونه را امتحان کن"],"story":["The situation","مسئله"],"reference":["Inspect the project","بررسی پروژه"],"source":["View source on GitHub","کد منبع در گیت‌هاب"],"demo":["Open project website","باز کردن سایت پروژه"],"guide":["Suggested first step","قدم اول پیشنهادی"],"sample":["Illustrative sample","دادهٔ نمونه"],"result":["What happens","نتیجه"],"choose":["Try a response to see its effect.","یک کار را انتخاب کن و اثرش را ببین."],"still":["Initial state","حالت اولیه"],"reset":["Reset example","بازنشانی نمونه"],"more":["Explore another project","یک پروژهٔ دیگر ببین"]}}</script>
-  </div>
 </body>
 </html>
