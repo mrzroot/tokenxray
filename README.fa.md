@@ -1,3 +1,15 @@
+<p align="center"><img src=".github/assets/banner.svg" alt="tokenxray" width="100%"></p>
+
+<p align="center">
+  <a href="https://github.com/mrzroot/tokenxray/releases"><img alt="آخرین نسخه" src="https://img.shields.io/github/v/release/mrzroot/tokenxray?style=flat-square"></a>
+  <a href="LICENSE"><img alt="مجوز MIT" src="https://img.shields.io/github/license/mrzroot/tokenxray?style=flat-square"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square">
+  <img alt="بدون وابستگی" src="https://img.shields.io/badge/dependencies-none-brightgreen?style=flat-square">
+  <a href="https://github.com/mrzroot/tokenxray/commits"><img alt="آخرین کمیت" src="https://img.shields.io/github/last-commit/mrzroot/tokenxray?style=flat-square"></a>
+</p>
+
+<p align="center"><a href="https://mrzroot.github.io/tokenxray/?lang=fa">سایت معرفی</a> · <a href="README.md">English README</a> · <a href="CHANGELOG.md">تغییرات</a> · <a href="LICENSE">مجوز</a></p>
+
 # tokenxray (توکن‌اکس‌ری)
 
 > **پروفایلر پنجره کانتکست، تحلیل‌گر اتلاف توکن و تشخیص‌دهنده Context Rot در لاگ ایجنت‌های کدنویسی**
