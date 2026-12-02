@@ -46,6 +46,11 @@ def _format_analyze_text(report: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _warn_skipped(lines: List[int]) -> None:
+    if lines:
+        sys.stderr.write(f"tokenxray: skipped malformed JSON at line {', '.join(map(str, lines))}\n")
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tokenxray",
@@ -73,6 +78,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "analyze":
         report = analyze_transcript(args.path, window=args.window)
+        _warn_skipped(report["skipped_lines"])
         if args.html:
             Path(args.html).write_text(render_html_report(report), encoding="utf-8")
         if args.json:
@@ -83,6 +89,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.command == "compact-rules":
         rules = generate_compact_rules(args.path, window=args.window)
+        _warn_skipped(rules["skipped_lines"])
         if args.json:
             sys.stdout.write(json.dumps(rules, ensure_ascii=False, indent=2) + "\n")
         else:

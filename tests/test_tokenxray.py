@@ -109,3 +109,22 @@ def test_openai_codex_and_gemini_json_and_cli(tmp_path: Path, capsys):
     rules = generate_compact_rules(str(codex), window=10000)
     assert "package-lock.json" in rules["ignore_patterns"]
     assert main(["compact-rules", str(codex), "--json"]) == 0
+
+
+def test_malformed_jsonl_line_is_skipped_and_reported(tmp_path: Path, capsys):
+    log = tmp_path / "broken.jsonl"
+    log.write_text(
+        "\n".join(
+            [
+                json.dumps({"role": "user", "content": "Fix the build"}),
+                '{"role": "assistant", "content": "trunc',
+                json.dumps({"role": "assistant", "content": "Done."}),
+            ]
+        ),
+        encoding="utf-8",
+    )
+    assert main(["analyze", str(log), "--json"]) == 0
+    captured = capsys.readouterr()
+    out = json.loads(captured.out)
+    assert out["turns"] == 2 and out["skipped_lines"] == [2]
+    assert "line 2" in captured.err

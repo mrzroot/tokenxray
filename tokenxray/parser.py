@@ -254,9 +254,10 @@ def _normalize_records(raw_records: List[Dict[str, Any]]) -> List[TurnEvent]:
 def load_transcript(path: str | Path) -> Dict[str, Any]:
     """Load Claude Code JSONL, OpenAI/Codex JSONL, Gemini CLI JSON, or generic JSONL transcript."""
     p = Path(path)
-    raw_text = p.read_text(encoding="utf-8-sig").strip()
+    text = p.read_text(encoding="utf-8-sig")
+    raw_text = text.strip()
     if not raw_text:
-        return {"format": "empty", "events": []}
+        return {"format": "empty", "events": [], "skipped_lines": []}
 
     detected_format = "jsonl"
     records: List[Dict[str, Any]] = []
@@ -283,12 +284,17 @@ def load_transcript(path: str | Path) -> Dict[str, Any]:
         except json.JSONDecodeError:
             records = []
 
+    skipped_lines: List[int] = []
     if not records:
-        for line in raw_text.splitlines():
+        for lineno, line in enumerate(text.splitlines(), 1):
             line = line.strip()
             if not line:
                 continue
-            obj = json.loads(line)
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError:
+                skipped_lines.append(lineno)
+                continue
             if isinstance(obj, dict):
                 if "type" in obj and isinstance(obj.get("message"), dict):
                     detected_format = "claude_code_jsonl"
@@ -297,4 +303,4 @@ def load_transcript(path: str | Path) -> Dict[str, Any]:
                 records.append(obj)
 
     events = _normalize_records(records)
-    return {"format": detected_format, "events": events}
+    return {"format": detected_format, "events": events, "skipped_lines": skipped_lines}

@@ -157,6 +157,7 @@ def analyze_transcript(path: str, window: int = 200_000) -> Dict[str, Any]:
 
     return {
         "format": loaded["format"],
+        "skipped_lines": loaded["skipped_lines"],
         "window": window,
         "turns": len(events),
         "total_tokens": total_tokens,
@@ -221,4 +222,5 @@ def generate_compact_rules(path: str, window: int = 200_000) -> Dict[str, Any]:
         "command_rules": command_suggestions,
         "workflow_rules": workflow_suggestions,
         "estimated_recoverable_tokens": report["waste"]["total_wasted_tokens"],
+        "skipped_lines": report["skipped_lines"],
     }
