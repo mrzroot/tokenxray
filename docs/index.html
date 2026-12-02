@@ -1,201 +1,154 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark" data-theme-mode="system">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>tokenxray · Context-Window Profiler &amp; Context-Rot Detector</title>
-  <meta name="description" content="Profile Claude Code, Codex, and Gemini CLI transcripts for duplicate file reads, retry loops, and context rot." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg:#120e0a; --surface:#1b1510; --surface2:#261e16; --border:#3b2f23;
-      --text:#f5efe6; --muted:#b6a897; --accent:#f2b84b; --accent2:#d9822b; --on-accent:#1a1106;
-      --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
-    }
-    [data-theme="light"] {
-      --bg:#faf4e6; --surface:#fffdf8; --surface2:#f2e9d8; --border:#dfd2bc;
-      --text:#1c1610; --muted:#5e5042; --accent:#b8470a; --accent2:#92400e; --on-accent:#fffdf8;
-      --ok:#059669; --warn:#b45309; --bad:#dc2626;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.65}
-    code,pre,textarea{font-family:"JetBrains Mono","Vazirmatn",monospace}
-    .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 64px}
-    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
-    .badge{font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--accent)}
-    .controls{display:flex;gap:8px;flex-wrap:wrap}
-    button,.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:10px;font-family:inherit;font-size:.88rem;text-decoration:none}
-    button:hover,.btn:hover{border-color:var(--accent)}
-    .btn-primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
-    .hero,.lab{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:20px}
-    h1{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.2}
-    .lead{color:var(--muted);margin:0 0 16px;max-width:72ch}
-    pre{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;overflow-x:auto;font-size:.82rem;margin:0}
-    textarea{width:100%;min-height:170px;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:.8rem}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}
-    .kpi{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px}
-    .kpi .k{font-size:.8rem;color:var(--muted)}
-    .kpi .v{font-size:1.35rem;font-weight:800}
-    .bar{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden;display:flex;margin:10px 0}
-    footer{margin-top:36px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-    footer a{color:var(--accent)}
-  </style>
-<link rel="stylesheet" href="/assets/studio-mark.css"><script defer src="motion.js"></script></head>
+  <title>tokenxray · Context-Window Tomography, Waste Analyzer &amp; Rot Observatory</title>
+  <meta name="description" content="Context-window profiler, duplicate-read and retry-loop waste analyzer, and context-rot detector for Claude Code, Codex, and Gemini CLI transcripts." />
+  <link rel="canonical" href="https://mrzroot.github.io/tokenxray/" />
+  <meta property="og:title" content="tokenxray · Context-Window Tomography Observatory" />
+  <meta property="og:description" content="Profile AI coding agent JSONL transcripts offline, catch context rot onset, and emit .claudeignore compaction rules." />
+  <meta property="og:url" content="https://mrzroot.github.io/tokenxray/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060b14'/%3E%3Crect x='5' y='8' width='22' height='4' rx='2' fill='%2338bdf8'/%3E%3Crect x='5' y='14' width='16' height='4' rx='2' fill='%23e879f9'/%3E%3Crect x='5' y='20' width='11' height='4' rx='2' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  <script>
+    (() => {
+      try {
+        const sp = new URLSearchParams(location.search);
+        const qLang = sp.get("lang");
+        const savedLang = localStorage.getItem("mrz-lang");
+        const lang = (qLang === "fa" || qLang === "en") ? qLang : ((savedLang === "fa" || savedLang === "en") ? savedLang : (navigator.language && navigator.language.toLowerCase().startsWith("fa") ? "fa" : "en"));
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+
+        const savedTheme = localStorage.getItem("mrz-theme");
+        const mode = (savedTheme === "dark" || savedTheme === "light" || savedTheme === "system") ? savedTheme : "system";
+        const dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = mode === "system" ? (dark ? "dark" : "light") : mode;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="tomograph.css" />
+</head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand"><span>🔬 tokenxray</span><span class="badge">v1.0.0 · MIT</span></div>
-      <div class="controls">
-        <button id="langBtn" type="button">فارسی / EN</button>
-        <button id="themeBtn" type="button">☀️ / 🌙</button>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="obs-wrap">
+    <header class="topbar">
+      <a class="brand" href="#main">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="4" y="7" width="24" height="4" rx="2" fill="var(--accent)" />
+          <rect x="4" y="14" width="18" height="4" rx="2" fill="var(--fuchsia)" />
+          <rect x="4" y="21" width="12" height="4" rx="2" fill="var(--rot)" />
+        </svg>
+        <span class="brand-name">tokenxray</span>
+        <span class="badge" data-i18n="badge">v1.0.0 · PYTHON 3.9+ · ZERO DEPS</span>
+      </a>
+      <nav class="controls" aria-label="Site controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" data-lang-choice="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-choice="fa" aria-pressed="false">فارسی</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Theme">
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        </div>
         <a class="btn" href="https://github.com/mrzroot/tokenxray" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://mrzroot.github.io/">mrzroot</a>
-      </div>
+        <a class="btn" href="https://mrzroot.github.io/" data-eco>MRZ Atlas</a>
+      </nav>
     </header>
 
-    <section class="hero">
-      <h1 data-i18n="title">Context-Window Profiler &amp; Context-Rot Detector</h1>
-      <p class="lead" data-i18n="lead">Inspect Claude Code, Codex, and Gemini CLI transcripts offline. Find duplicate file reads, retry loops, bloated lockfiles, and the exact turn where context rot begins.</p>
-      <pre><code>tokenxray analyze session.jsonl --window 200000 --html report.html
-tokenxray compact-rules session.jsonl --json</code></pre>
-    </section>
-
-    <section class="lab">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
-        <h2 style="margin:0" data-i18n="labTitle">Live Browser JSONL Profiler</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button id="sampleRot" type="button" data-i18n="sRot">Load Context-Rot Session</button>
-          <button id="sampleClean" type="button" data-i18n="sClean">Load Healthy Session</button>
-          <button class="btn-primary" id="runBtn" type="button" data-i18n="run">Profile Transcript</button>
+    <main id="main">
+      <section class="xray-hero" aria-labelledby="hero-h1">
+        <div class="hero-cols">
+          <div>
+            <span class="eyebrow" data-i18n="eyebrow">CONTEXT-WINDOW PROFILER &amp; ROT OBSERVATORY</span>
+            <h1 id="hero-h1" data-i18n="heroTitle">Context-Window Tomography for AI Agent Sessions</h1>
+            <p class="lead" data-i18n="heroLead">Long coding sessions degrade silently before hitting the context cap: duplicate file reads, 3+ failing retry loops, and giant lockfile dumps trigger context rot. tokenxray inspects Claude Code, Codex, and Gemini CLI transcripts offline and generates .claudeignore compaction rules.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#profiler-lab" data-i18n="ctaLab">Profile Transcript</a>
+              <a class="btn" href="https://github.com/mrzroot/tokenxray#readme" target="_blank" rel="noopener" data-i18n="ctaRepo">Source &amp; HTML Report</a>
+            </div>
+          </div>
+          <pre class="cli-box"><code>pip install .
+tokenxray analyze session.jsonl --window 200000 --html report.html
+tokenxray analyze session.jsonl --json
+tokenxray compact-rules session.jsonl</code></pre>
         </div>
-      </div>
-      <textarea id="inputLog"></textarea>
-      <div class="kpis" id="kpis"></div>
-      <div class="bar" id="bar"></div>
-      <pre id="out"></pre>
-    </section>
 
-    <footer>
-      <span>tokenxray v1.0.0 · <a href="https://github.com/mrzroot/tokenxray/releases/tag/v1.0.0">Release v1.0.0</a></span>
-      <span>Built by <a href="https://mrzroot.github.io/">Mohammadreza Zare (mrzroot)</a></span>
+        <div class="tomograph-box">
+          <div class="tomo-head">
+            <strong class="mono" style="font-size:0.8rem" data-i18n="tomoTitle">CONTEXT UTILIZATION &amp; ROT TOMOGRAPH (WINDOW: 100k DEMO)</strong>
+            <div class="kpi-strip">
+              <span class="kpi-pill" id="kpiTotal">0 tok</span>
+              <span class="kpi-pill" id="kpiRot">ROT: HEALTHY</span>
+              <span class="kpi-pill" id="kpiEst">exact=0 · est=0</span>
+            </div>
+          </div>
+          <canvas id="tomoCanvas" aria-label="Turn-by-turn cumulative token utilization and context rot onset chart"></canvas>
+          <div class="flamebar" id="flamebar" aria-label="Category token distribution"></div>
+          <div class="flame-legend">
+            <span>■ system</span>
+            <span style="color:var(--accent)">■ file_reads</span>
+            <span style="color:var(--fuchsia)">■ tool_outputs</span>
+            <span style="color:var(--ok)">■ assistant_code</span>
+            <span style="color:#f59e0b">■ user_prompts</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="profiler-lab" aria-labelledby="lab-h2">
+        <div class="lab-top">
+          <h2 id="lab-h2" data-i18n="labTitle">JSONL Transcript Profiler &amp; Compaction Generator</h2>
+          <span class="badge" data-i18n="labBadge">Browser port of parser.py + analyzer.py</span>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="preset-btn" data-preset="spiral" data-i18n="pSpiral">Context-Rot Spiral (Duplicates + Retry + Lockfile)</button>
+          <button type="button" class="preset-btn" data-preset="healthy" data-i18n="pHealthy">Healthy Compact Session</button>
+          <button type="button" class="preset-btn" data-preset="malformed" data-i18n="pMalformed">Bilingual + Malformed JSONL Line</button>
+          <button type="button" class="btn btn-primary" id="analyzeBtn" data-i18n="btnAnalyze">Analyze Transcript</button>
+        </div>
+
+        <div class="split">
+          <div>
+            <label class="mono" for="jsonlIn" style="display:block;font-size:0.78rem;color:var(--muted);margin-bottom:6px" data-i18n="inLabel">Transcript Lines (Claude Code / OpenAI Codex / Generic JSONL)</label>
+            <textarea class="jsonl-in" id="jsonlIn" spellcheck="false"></textarea>
+          </div>
+          <div>
+            <div class="mono" style="font-size:0.78rem;color:var(--muted);margin-bottom:6px" data-i18n="outLabel">Waste Findings &amp; .claudeignore / .cursorignore Rules</div>
+            <div class="report-card" id="reportOut" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="lead" style="margin:14px 0 0;font-size:0.82rem" data-i18n="honestyNote">Note: The interactive observatory runs a faithful JS port of parser.py and analyzer.py in your browser using a 100k demo window so presets show clear transitions.</p>
+      </section>
+
+      <section class="feat-grid" aria-label="Core Features">
+        <article class="feat-card">
+          <h3 data-i18n="f1Title">Script-Aware Accounting</h3>
+          <p data-i18n="f1Desc">Uses exact API usage fields when present and a deterministic script-aware heuristic (Latin ~4 chars/tok, Persian/CJK ~1.8 chars/tok) when absent.</p>
+        </article>
+        <article class="feat-card">
+          <h3 data-i18n="f2Title">Three Waste Detectors</h3>
+          <p data-i18n="f2Desc">Flags duplicate file reads with no intervening edit, 3+ consecutive failing tool retries, and bloated outputs (&gt;15% of window or &gt;=12k tokens).</p>
+        </article>
+        <article class="feat-card">
+          <h3 data-i18n="f3Title">Resilient JSONL &amp; HTML Export</h3>
+          <p data-i18n="f3Desc">Skips malformed JSONL lines while reporting line numbers, emits --json for CI, and writes a self-contained --html flamebar report.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-i18n="footLeft">tokenxray v1.0.0 · Built by Mohammadreza Zare (mrzroot)</span>
+      <div>
+        <a href="https://mrzroot.github.io/" data-eco data-i18n="footPortfolio">MRZ Ecosystem</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/mrzroot/tokenxray" target="_blank" rel="noopener" data-i18n="footRepo">GitHub Repository</a>
+      </div>
     </footer>
   </div>
-
-  <script>
-    const I18N = {
-      en: {
-        title: "Context-Window Profiler & Context-Rot Detector",
-        lead: "Inspect Claude Code, Codex, and Gemini CLI transcripts offline. Find duplicate file reads, retry loops, bloated lockfiles, and the exact turn where context rot begins.",
-        labTitle: "Live Browser JSONL Profiler",
-        sRot: "Load Context-Rot Session",
-        sClean: "Load Healthy Session",
-        run: "Profile Transcript"
-      },
-      fa: {
-        title: "پروفایلر پنجره کانتکست و تشخیص‌دهنده Context Rot",
-        lead: "فایل‌های لاگ Claude Code، Codex و Gemini CLI را کاملاً آفلاین تحلیل کنید؛ خواندن‌های تکراری فایل، حلقه‌های خطا، خروجی‌های حجیم و نقطه شروع فرسایش کانتکست را پیدا کنید.",
-        labTitle: "تحلیل‌گر زنده JSONL در مرورگر",
-        sRot: "بارگذاری سشن دارای Context Rot",
-        sClean: "بارگذاری سشن سالم",
-        run: "تحلیل لاگ"
-      }
-    };
-
-    const ROT_SAMPLE = [
-      JSON.stringify({ role: "system", content: "You are a coding assistant." }),
-      JSON.stringify({ role: "assistant", tool_calls: [{ id: "1", function: { name: "read_file", arguments: "{\"path\":\"src/server.ts\"}" } }] }),
-      JSON.stringify({ role: "tool", tool_call_id: "1", content: "export const ok = true;\n".repeat(180) }),
-      JSON.stringify({ role: "assistant", tool_calls: [{ id: "2", function: { name: "read_file", arguments: "{\"path\":\"src/server.ts\"}" } }] }),
-      JSON.stringify({ role: "tool", tool_call_id: "2", content: "export const ok = true;\n".repeat(180) }),
-      JSON.stringify({ role: "tool", name: "bash", is_error: true, content: "Error: test failed at line 42" }),
-      JSON.stringify({ role: "tool", name: "bash", is_error: true, content: "Error: test failed at line 42" }),
-      JSON.stringify({ role: "tool", name: "bash", is_error: true, content: "Error: test failed at line 42" })
-    ].join("\n");
-
-    const CLEAN_SAMPLE = [
-      JSON.stringify({ role: "system", content: "Keep diffs minimal." }),
-      JSON.stringify({ role: "user", content: "Fix typo in README.md" }),
-      JSON.stringify({ role: "assistant", content: "Updated README.md cleanly." })
-    ].join("\n");
-
-    const inputEl = document.getElementById("inputLog");
-    const kpisEl = document.getElementById("kpis");
-    const barEl = document.getElementById("bar");
-    const outEl = document.getElementById("out");
-
-    function estTokens(txt) {
-      if (!txt) return 0;
-      const nonLatin = (txt.match(/[\u0600-\u06FF\u4E00-\u9FFF]/g) || []).length;
-      return Math.max(1, Math.round((txt.length - nonLatin) / 4 + nonLatin / 1.8));
-    }
-
-    function profile() {
-      const lines = inputEl.value.split(/\r?\n/).filter((l) => l.trim());
-      const windowSize = 4000;
-      const reads = new Map();
-      let total = 0, errStreak = 0, loops = 0, dupWaste = 0;
-      const cats = { system: 0, file_reads: 0, tool_outputs: 0, assistant: 0, user: 0 };
-      for (const line of lines) {
-        const obj = JSON.parse(line);
-        const role = obj.role || "user";
-        const content = typeof obj.content === "string" ? obj.content : JSON.stringify(obj.tool_calls || obj.content || "");
-        const tok = estTokens(content);
-        total += tok;
-        if (role === "system") cats.system += tok;
-        else if (role === "tool") {
-          const isRead = content.includes("export const");
-          cats[isRead ? "file_reads" : "tool_outputs"] += tok;
-          if (obj.is_error) { errStreak++; if (errStreak === 3) loops++; } else errStreak = 0;
-        } else if (role === "assistant") {
-          cats.assistant += tok;
-          for (const tc of (obj.tool_calls || [])) {
-            const p = JSON.parse(tc.function.arguments || "{}").path;
-            if (p) {
-              const prev = reads.get(p) || 0;
-              if (prev >= 1) dupWaste += 900;
-              reads.set(p, prev + 1);
-            }
-          }
-        } else cats.user += tok;
-      }
-      const util = Math.round((total / windowSize) * 1000) / 10;
-      const rotScore = Math.min(100, Math.round(Math.max(0, util - 40) + loops * 22 + (dupWaste > 0 ? 15 : 0)));
-      const status = rotScore >= 50 ? "SEVERE" : rotScore >= 25 ? "WARNING" : "HEALTHY";
-      kpisEl.innerHTML = `
-        <div class="kpi"><div class="k">Total Tokens</div><div class="v">${total.toLocaleString()}</div></div>
-        <div class="kpi"><div class="k">Window (${windowSize})</div><div class="v">${util}%</div></div>
-        <div class="kpi"><div class="k">Retry Loops</div><div class="v">${loops}</div></div>
-        <div class="kpi"><div class="k">Context Rot</div><div class="v">${status} (${rotScore})</div></div>
-      `;
-      const colors = { system: "#a78bfa", file_reads: "#38bdf8", tool_outputs: "#fbbf24", assistant: "#34d399", user: "#f472b6" };
-      barEl.innerHTML = Object.entries(cats).map(([k, v]) => `<div style="width:${(v / Math.max(1, total) * 100).toFixed(1)}%;background:${colors[k]}"></div>`).join("");
-      outEl.textContent = JSON.stringify({ totalTokens: total, utilizationPct: util, retryLoops: loops, duplicateReadWasteEst: dupWaste, contextRot: { status, score: rotScore }, byCategory: cats }, null, 2);
-    }
-
-    document.getElementById("sampleRot").addEventListener("click", () => { inputEl.value = ROT_SAMPLE; profile(); });
-    document.getElementById("sampleClean").addEventListener("click", () => { inputEl.value = CLEAN_SAMPLE; profile(); });
-    document.getElementById("runBtn").addEventListener("click", profile);
-    let lang = "en";
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "en" ? "fa" : "en";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
-      for (const el of document.querySelectorAll("[data-i18n]")) {
-        const k = el.getAttribute("data-i18n");
-        if (I18N[lang][k]) el.textContent = I18N[lang][k];
-      }
-    });
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      document.documentElement.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-
-    inputEl.value = ROT_SAMPLE;
-    profile();
-  </script>
-
-
+  <script src="tomograph.js" defer></script>
 </body>
 </html>
