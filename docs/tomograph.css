@@ -31,7 +31,7 @@
   --on-accent: #041322;
   --fuchsia: #e879f9;
   --fuchsia-soft: rgba(232, 121, 249, 0.15);
-  --rot: #f43f5e;
+  --rot: #ff7f95;
   --rot-soft: rgba(244, 63, 94, 0.16);
   --ok: #34d399;
   --ok-soft: rgba(52, 211, 153, 0.14);
@@ -55,7 +55,8 @@
   --on-accent: #ffffff;
   --fuchsia: #a21caf;
   --fuchsia-soft: rgba(162, 28, 175, 0.11);
-  --rot: #be123c;
+  --rot: #a40e34;
+  --prompts: #8f5006;
   --rot-soft: rgba(190, 18, 60, 0.11);
   --ok: #047857;
   --ok-soft: rgba(4, 120, 87, 0.11);

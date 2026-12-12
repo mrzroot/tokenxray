@@ -74,7 +74,7 @@ html[data-theme=dark] .mrz-tt .i-moon,html:not([data-theme=dark]) .mrz-tt .i-sun
               <a class="btn" href="https://github.com/mrzroot/tokenxray#readme" target="_blank" rel="noopener" data-i18n="ctaRepo">Source &amp; HTML Report</a>
             </div>
           </div>
-          <pre class="cli-box"><code>pip install .
+          <pre class="cli-box" tabindex="0"><code>pip install .
 tokenxray analyze session.jsonl --window 200000 --html report.html
 tokenxray analyze session.jsonl --json
 tokenxray compact-rules session.jsonl</code></pre>
@@ -96,7 +96,7 @@ tokenxray compact-rules session.jsonl</code></pre>
             <span style="color:var(--accent)">■ file_reads</span>
             <span style="color:var(--fuchsia)">■ tool_outputs</span>
             <span style="color:var(--ok)">■ assistant_code</span>
-            <span style="color:#f59e0b">■ user_prompts</span>
+            <span style="color:var(--prompts, #f59e0b)">■ user_prompts</span>
           </div>
         </div>
       </section>
